@@ -1,4 +1,5 @@
 #include "SceneObjects.hpp"
+#include <algorithm>
 
 Sphere::Sphere(const glm::vec3& c, float r, const glm::vec3& col) : SceneObject(col), center(c), radius(r) {}
 
