@@ -1,0 +1,11 @@
+build/
+cmake-build-*/
+.vscode/
+.idea/
+.DS_Store
+*.dSYM/
+*.o
+*.a
+*.dylib
+*.so
+/app
