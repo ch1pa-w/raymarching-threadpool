@@ -3,14 +3,13 @@
 ThreadPool::ThreadPool() : stop(false), active_tasks(0) {}
 
 void ThreadPool::workerloop() {
-        bool process = true;
-        while (process) {
+        while (true) {
             std::unique_ptr<Task> task;
             {
                 std::unique_lock<std::mutex> lock(this->q_mtx);
                 this->cv.wait(lock, [this] {return this->stop || !this->tasks.empty();});
 
-                if (this->stop && this->tasks.empty()) process = false;
+                if (this->stop && this->tasks.empty()) return;
 
                 task = std::move(this->tasks.front());
                 this->tasks.pop();
