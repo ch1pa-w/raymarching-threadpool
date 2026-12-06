@@ -63,9 +63,9 @@ void Render::renderRegion(int startX, int startY, int endX, int endY, int side, 
         for(int x = startX; x < endX; ++x) {
             glm::vec3 color = calcPixelColor(x,y);
 
-            unsigned char r = static_cast<char>(glm::clamp(color.r, 0.0f, 1.0f) * 255.0f);
-            unsigned char g = static_cast<char>(glm::clamp(color.g, 0.0f, 1.0f) * 255.0f);
-            unsigned char b = static_cast<char>(glm::clamp(color.b, 0.0f, 1.0f) * 255.0f);
+            unsigned char r = static_cast<unsigned char>(glm::clamp(color.r, 0.0f, 1.0f) * 255.0f);
+            unsigned char g = static_cast<unsigned char>(glm::clamp(color.g, 0.0f, 1.0f) * 255.0f);
+            unsigned char b = static_cast<unsigned char>(glm::clamp(color.b, 0.0f, 1.0f) * 255.0f);
             unsigned char a = 255;
 
             int index = (y * bufferWidth + x + offsetX) * 4;
