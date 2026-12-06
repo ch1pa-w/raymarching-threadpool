@@ -35,17 +35,14 @@ glm::vec3 Render::calcPixelColor(int x, int y) const {
             float diff = glm::max(glm::dot(normal, lightDirection), 0.0f);
 
             float shadow = 1.0f;
-            glm::vec3 ShadowRayOrigin = hitPoint;
+            glm::vec3 ShadowRayOrigin = hitPoint + normal * (epsDist * 10.0f);
             float shadowDist = 0.0f;
-            int shadowStep = 0;
-            float distToSceneShadow = 0.0f;
 
-            while (shadowDist < maxDist && shadowStep < maxSteps && distToSceneShadow > epsDist) {
+            for (int shadowStep = 0; shadowStep < maxSteps; ++shadowStep) {
                 glm::vec3 shadowPoint = ShadowRayOrigin + lightDirection * shadowDist;
                 float distToSceneShadow = scene.getGlobalSDF(shadowPoint, nullptr);
-                if (distToSceneShadow < epsDist) shadow = 0.1f; 
-                shadowDist += distToSceneShadow;
-                shadowStep++;   
+                if (distToSceneShadow < epsDist) {shadow = 0.1f; break;} 
+                shadowDist += distToSceneShadow;   
             }
 
             return objColor * diff * shadow;
